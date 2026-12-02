@@ -89,13 +89,26 @@ window.addEventListener("load", function(event) {
     let now = performance.now();
     if (now - window.rotationT0 > 2000) window.rotationT0 = now;   // new rotation
     log.write(name + " +" + Math.round(now - window.rotationT0) + " ms: " + innerWidth + "x" + innerHeight +
-              ", angle " + speedo.screenAngle() + ", canvas " + speedocnv.width + "x" + speedocnv.height, 3);
+              ", angle " + speedo.screenAngle() + ", canvas " + speedocnv.width + "x" + speedocnv.height +
+              ", " + safeArea(), 3);
   }
+  function safeArea(){
+    // Areas reserved by the system (camera cutout, bars), in CSS pixels
+    let probe = document.createElement("div");
+    probe.style.cssText = "position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)";
+    document.body.appendChild(probe);
+    let st = getComputedStyle(probe);
+    let text = "safe area T" + parseInt(st.paddingTop) + " R" + parseInt(st.paddingRight) + " B" + parseInt(st.paddingBottom) + " L" + parseInt(st.paddingLeft) +
+               ", screen " + screen.width + "x" + screen.height + ", fullscreen " + matchMedia("(display-mode: fullscreen)").matches;
+    probe.remove();
+    return text;
+  }
+  setTimeout(function(){ log.write("TEST: " + safeArea(), 3); }, 500);
   window.addEventListener("resize", function(){ logRotationEvent("resize"); });
   window.addEventListener("orientationchange", function(){ logRotationEvent("orientationchange"); });
   if (window.screen.orientation) window.screen.orientation.addEventListener("change", function(){ logRotationEvent("screen.orientation change"); });
   // TEST ONLY (demo branch): show which version is loaded
-  log.write("Demo version 02/12 16:39, rotation " + speedo.transitionDuration + " ms", 3);
+  log.write("Demo version 02/12 16:47, rotation " + speedo.transitionDuration + " ms", 3);
 
   // Service worker: needed to install the page as an app
   if ('serviceWorker' in navigator) {

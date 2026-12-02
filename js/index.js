@@ -95,7 +95,7 @@ window.addEventListener("load", function(event) {
   window.addEventListener("orientationchange", function(){ logRotationEvent("orientationchange"); });
   if (window.screen.orientation) window.screen.orientation.addEventListener("change", function(){ logRotationEvent("screen.orientation change"); });
   // TEST ONLY (demo branch): show which version is loaded
-  log.write("Demo version 02/12 16:19, rotation " + speedo.transitionDuration + " ms", 3);
+  log.write("Demo version 02/12 16:33, rotation " + speedo.transitionDuration + " ms", 3);
 
   // Service worker: needed to install the page as an app
   if ('serviceWorker' in navigator) {
@@ -189,6 +189,7 @@ function update(){
 }
 
 function switchView(newView){
+  if (view == "speedo" && newView != "speedo") speedo.leaveView();
   view = newView;
   serialdiv.style.visibility = "visible";
   switch (view){
@@ -275,6 +276,7 @@ function switchView(newView){
       controlcnv.style.display = "none";
       speedocnv.style.display  = "block";
       speedo.initCanvas();
+      speedo.enterView();
       speedocnv.click();
       break;
   }

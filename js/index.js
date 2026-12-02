@@ -84,8 +84,19 @@ window.addEventListener("load", function(event) {
   toggleSubplot();
 
   serial.setDisconnected()
+  // TEST ONLY (demo branch): log the rotation events, to read them in the Log view
+  window.rotationT0 = 0;
+  function logRotationEvent(name){
+    let now = performance.now();
+    if (now - window.rotationT0 > 2000) window.rotationT0 = now;   // new rotation
+    log.write(name + " +" + Math.round(now - window.rotationT0) + " ms: " + innerWidth + "x" + innerHeight +
+              ", angle " + speedo.screenAngle() + ", canvas " + speedocnv.width + "x" + speedocnv.height, 3);
+  }
+  window.addEventListener("resize", function(){ logRotationEvent("resize"); });
+  window.addEventListener("orientationchange", function(){ logRotationEvent("orientationchange"); });
+  if (window.screen.orientation) window.screen.orientation.addEventListener("change", function(){ logRotationEvent("screen.orientation change"); });
   // TEST ONLY (demo branch): show which version is loaded
-  log.write("Demo version 02/12 16:14, rotation " + speedo.transitionDuration + " ms", 3);
+  log.write("Demo version 02/12 16:19, rotation " + speedo.transitionDuration + " ms", 3);
 
   // Fullscreen button only if the browser can do it (not on iPhone)
   if (!document.fullscreenEnabled) fullscreen_btn.style.display = "none";

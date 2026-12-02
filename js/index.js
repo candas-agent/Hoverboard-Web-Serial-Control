@@ -84,6 +84,8 @@ window.addEventListener("load", function(event) {
   toggleSubplot();
 
   serial.setDisconnected()
+  // TEST ONLY (demo branch): show which version is loaded
+  log.write("Demo version 02/12 16:14, rotation " + speedo.transitionDuration + " ms", 3);
 
   // Fullscreen button only if the browser can do it (not on iPhone)
   if (!document.fullscreenEnabled) fullscreen_btn.style.display = "none";

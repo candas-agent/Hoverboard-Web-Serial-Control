@@ -103,12 +103,17 @@ window.addEventListener("load", function(event) {
     probe.remove();
     return text;
   }
-  setTimeout(function(){ log.write("TEST: " + safeArea(), 3); }, 500);
+  // Does the browser give the camera cutout size later after a reload?
+  [0, 500, 2000, 5000].forEach(function(t){
+    setTimeout(function(){
+      log.write("TEST +" + t + " ms: " + safeArea() + ", body padding top " + getComputedStyle(document.body).paddingTop, 3);
+    }, t);
+  });
   window.addEventListener("resize", function(){ logRotationEvent("resize"); });
   window.addEventListener("orientationchange", function(){ logRotationEvent("orientationchange"); });
   if (window.screen.orientation) window.screen.orientation.addEventListener("change", function(){ logRotationEvent("screen.orientation change"); });
   // TEST ONLY (demo branch): show which version is loaded
-  log.write("Demo version 02/12 16:53, rotation " + speedo.transitionDuration + " ms", 3);
+  log.write("Demo version 02/12 17:04, rotation " + speedo.transitionDuration + " ms", 3);
 
   // Service worker: needed to install the page as an app
   if ('serviceWorker' in navigator) {

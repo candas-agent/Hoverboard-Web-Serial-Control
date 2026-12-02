@@ -19,10 +19,8 @@ class Speedo {
     // When the phone is rotated, each dial turns and moves to its new place
     this.transition = null;
     this.transitionDuration = 800; // ms
-<<<<<<< HEAD
     // TEST ONLY (demo branch): ?duration=<ms>
     this.transitionDuration = Number(new URLSearchParams(location.search).get("duration")) || this.transitionDuration;
-=======
 
     // When the screen can be locked in landscape (installed app), the screen does not rotate:
     // the dials turn by quarter turns, following the gravity measured by the accelerometer
@@ -30,7 +28,6 @@ class Speedo {
     this.gravity = {x: 0, y: 0};
     this.gravityOn = false;
     this.motionCallback = this.onMotion.bind(this);
->>>>>>> smooth-dash
     this.color = { blue:{},orange:{},red:{},green:{},purple:{}};
         
     // Blue

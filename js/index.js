@@ -113,7 +113,7 @@ window.addEventListener("load", function(event) {
   window.addEventListener("orientationchange", function(){ logRotationEvent("orientationchange"); });
   if (window.screen.orientation) window.screen.orientation.addEventListener("change", function(){ logRotationEvent("screen.orientation change"); });
   // TEST ONLY (demo branch): show which version is loaded
-  log.write("Demo version 02/12 17:04, rotation " + speedo.transitionDuration + " ms", 3);
+  log.write("Demo version 02/12 17:15, rotation " + speedo.transitionDuration + " ms", 3);
 
   applySafeArea();
 

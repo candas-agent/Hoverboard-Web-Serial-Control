@@ -10,7 +10,6 @@ var viewIn = document.getElementById('view');
 
 var send_btn = document.getElementById('send');
 var connect_btn = document.getElementById('connect');
-var fullscreen_btn = document.getElementById('fullscreen');
 var pause_btn = document.getElementById('pause');
 var pause1_btn = document.getElementById('pause1');
 var trash_btn = document.getElementById('trash');
@@ -97,12 +96,6 @@ window.addEventListener("load", function(event) {
   if (window.screen.orientation) window.screen.orientation.addEventListener("change", function(){ logRotationEvent("screen.orientation change"); });
   // TEST ONLY (demo branch): show which version is loaded
   log.write("Demo version 02/12 16:19, rotation " + speedo.transitionDuration + " ms", 3);
-
-  // Fullscreen button only if the browser can do it (not on iPhone)
-  if (!document.fullscreenEnabled) fullscreen_btn.style.display = "none";
-  document.addEventListener("fullscreenchange", function(){
-    fullscreen_btn.innerHTML = document.fullscreenElement ? '<ion-icon name="contract"></ion-icon>' : '<ion-icon name="expand"></ion-icon>';
-  });
 
   // Service worker: needed to install the page as an app
   if ('serviceWorker' in navigator) {
@@ -339,14 +332,6 @@ function pauseUpdate(){
     pause1_btn.innerHTML = '<ion-icon name="play"></ion-icon>';
   }
   graph.isPaused = log.isPaused = !log.isPaused;
-}
-
-function toggleFullscreen(){
-  if (document.fullscreenElement){
-    document.exitFullscreen();
-  }else{
-    document.documentElement.requestFullscreen().catch(function(error){ log.write("Fullscreen: " + error.message, 2); });
-  }
 }
 
 function sendCommand() {

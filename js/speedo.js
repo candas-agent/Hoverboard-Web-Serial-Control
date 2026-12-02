@@ -18,7 +18,7 @@ class Speedo {
 
     // When the phone is rotated, each dial turns and moves to its new place
     this.transition = null;
-    this.transitionDuration = 800; // ms
+    this.transitionDuration = 1200; // ms
     // TEST ONLY (demo branch): ?duration=<ms>
     this.transitionDuration = Number(new URLSearchParams(location.search).get("duration")) || this.transitionDuration;
 
